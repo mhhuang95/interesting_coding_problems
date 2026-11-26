@@ -2,11 +2,16 @@
 
 Run `python3 tests.py` to check your progress part by part.
 """
-
+from collections import Counter
 
 def count_pairs(corpus):
     # Part 1
-    raise NotImplementedError
+    pairs = Counter()
+    for word, count in corpus.items():
+        for pair in zip(word, word[1:]):
+            pairs[pair] += count
+    return pairs
+
 
 
 def merge_pair(corpus, pair):
