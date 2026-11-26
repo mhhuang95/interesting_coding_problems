@@ -13,10 +13,22 @@ def count_pairs(corpus):
     return pairs
 
 
-
 def merge_pair(corpus, pair):
     # Part 2
-    raise NotImplementedError
+    merge_pair = "".join(pair)
+    new_corpus = {}
+    for key, count in corpus.items():
+        new_key = []
+        k = 0
+        while k < len(key):
+            if k+1 < len(key) and (key[k], key[k+1]) == pair:
+                new_key.append(merge_pair)
+                k+=2
+            else:
+                new_key.append(key[k])
+                k += 1
+        new_corpus[tuple(new_key)] = new_corpus.get(tuple(new_key), 0) + count
+    return new_corpus
 
 
 def train_bpe(text, num_merges):
