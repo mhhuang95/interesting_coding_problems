@@ -15,14 +15,14 @@ def count_pairs(corpus):
 
 def merge_pair(corpus, pair):
     # Part 2
-    merge_pair = "".join(pair)
+    merge = "".join(pair)
     new_corpus = {}
     for key, count in corpus.items():
         new_key = []
         k = 0
         while k < len(key):
             if k+1 < len(key) and (key[k], key[k+1]) == pair:
-                new_key.append(merge_pair)
+                new_key.append(merge)
                 k+=2
             else:
                 new_key.append(key[k])
