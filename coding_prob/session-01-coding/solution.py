@@ -33,7 +33,22 @@ def merge_pair(corpus, pair):
 
 def train_bpe(text, num_merges):
     # Part 3
-    raise NotImplementedError
+    words = text.split()
+    corpus = Counter([tuple(list(word)) for word in words])
+    merged_list = []
+    for _ in range(num_merges):
+        pairs_count = count_pairs(corpus)
+        if not pairs_count:
+            return merged_list
+        target_pair = ()
+        current_cnt = 0
+        for pair, count in pairs_count.items():
+            if count > current_cnt or (count == current_cnt and pair < target_pair):
+                target_pair = pair
+                current_cnt = count
+        merged_list.append(target_pair)
+        corpus = merge_pair(corpus, target_pair)
+    return merged_list
 
 
 def encode(word, merges):
