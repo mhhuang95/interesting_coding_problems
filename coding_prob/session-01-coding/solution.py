@@ -53,7 +53,11 @@ def train_bpe(text, num_merges):
 
 def encode(word, merges):
     # Part 4
-    raise NotImplementedError
+    corpus = {tuple(word): 1}
+    for pair in merges:
+        corpus = merge_pair(corpus, pair)
+    (symbols, ) = corpus
+    return list(symbols)  
 
 
 if __name__ == "__main__":
