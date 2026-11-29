@@ -46,7 +46,19 @@ def top_p_filter(probs, p):
 
 def sample(logits, temperature=1.0, k=None, p=None, rng=None):
     # Part 4
-    raise NotImplementedError
+    probs = softmax(logits, temperature)
+    if k is not None:
+        probs = top_k_filter(probs, k)
+    if p is not None:
+        probs = top_p_filter(probs, p)
+    r = rng.random() if rng is not None else random.Random()
+    cum = 0.0
+    for i, prob in enumerate(probs):
+        cum += prob
+        if r < cum:
+            return i
+    return len(logits) - 1
+
 
 
 if __name__ == "__main__":
