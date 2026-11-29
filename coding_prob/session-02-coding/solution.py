@@ -18,7 +18,13 @@ def softmax(logits, temperature=1.0):
 
 def top_k_filter(probs, k):
     # Part 2
-    raise NotImplementedError
+    if k >= len(probs):
+        return probs
+    sorted_idx_pairs = sorted(enumerate(probs), key=lambda x: x[1], reverse=True)
+    top_k_idx = [idx for idx, _ in sorted_idx_pairs[:k]]
+    filtered = [x if i in top_k_idx else 0.0 for i, x in enumerate(probs)]
+    total = sum(filtered)
+    return [x / total for x in filtered]
 
 
 def top_p_filter(probs, p):
