@@ -1,0 +1,32 @@
+"""Session 3 — Attention from scratch. Write your solution here.
+
+Run `python3 tests.py` to check your progress part by part.
+Matrices are lists of lists of floats, row-major.
+"""
+
+import math
+
+
+def transpose(A):
+    # Part 1
+    raise NotImplementedError
+
+
+def matmul(A, B):
+    # Part 1
+    raise NotImplementedError
+
+
+def attention(Q, K, V, causal=False):
+    # Part 2 (causal=True is Part 3)
+    raise NotImplementedError
+
+
+def multi_head_attention(Q, K, V, num_heads, causal=False):
+    # Part 4
+    raise NotImplementedError
+
+
+if __name__ == "__main__":
+    # Scratch area — experiment freely here.
+    print(matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]]))
