@@ -9,7 +9,11 @@ import random
 
 def softmax(logits, temperature=1.0):
     # Part 1
-    raise NotImplementedError
+    scaled = [x / temperature for x in logits]
+    shift = max(scaled)
+    exps = [math.exp(x - shift) for x in scaled]
+    total = sum(exps)
+    return [e / total for e in exps]
 
 
 def top_k_filter(probs, k):
