@@ -29,7 +29,19 @@ def top_k_filter(probs, k):
 
 def top_p_filter(probs, p):
     # Part 3
-    raise NotImplementedError
+    if not 0 <= p <= 1:
+        raise ValueError(f"top_p_filter: p {p} must be in [0, 1]!")
+    sorted_idx_pairs = sorted(enumerate(probs), key=lambda x: x[1], reverse=True)
+    cum_prob = 0.0
+    top_p_idx = []
+    for i, prob in sorted_idx_pairs:
+        cum_prob += prob
+        top_p_idx.append(i)
+        if cum_prob >= p:
+            break
+    filtered = [x if i in top_p_idx else 0.0 for i, x in enumerate(probs)]
+    total = sum(filtered)
+    return [x / total for x in filtered]
 
 
 def sample(logits, temperature=1.0, k=None, p=None, rng=None):
