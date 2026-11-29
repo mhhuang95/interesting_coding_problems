@@ -59,6 +59,27 @@ def encode(word, merges):
     (symbols, ) = corpus
     return list(symbols)  
 
+def encode_fast(word, merges):
+    ranks = {pair: i for i, pair in enumerate(merges)}
+    symbols = list(word)
+    while len(symbols) >1:
+        pairs = set(zip(symbols, symbols[1:]))
+        best = min(pairs, key=lambda p: ranks.get(p, float("inf")))
+        if best not in ranks:
+            break
+        merged = "".join(best)
+        new_symbols = []
+        k = 0
+        while k < len(symbols):
+            if k + 1 < len(symbols) and (symbols[k], symbols[k+1]) == best:
+                new_symbols.append(merged)
+                k += 2
+            else:
+                new_symbols.append(symbols[k])
+                k += 1
+        symbols = new_symbols
+    return symbols
+
 
 if __name__ == "__main__":
     # Scratch area — experiment freely here.
