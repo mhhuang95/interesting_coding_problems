@@ -51,7 +51,8 @@ def sample(logits, temperature=1.0, k=None, p=None, rng=None):
         probs = top_k_filter(probs, k)
     if p is not None:
         probs = top_p_filter(probs, p)
-    r = rng.random() if rng is not None else random.Random()
+    rng = rng or random.Random()
+    r = rng.random()
     cum = 0.0
     for i, prob in enumerate(probs):
         cum += prob
