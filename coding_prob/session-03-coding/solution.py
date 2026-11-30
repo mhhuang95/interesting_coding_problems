@@ -9,12 +9,13 @@ import math
 
 def transpose(A):
     # Part 1
-    raise NotImplementedError
+    return [list(col) for col in zip(*A)]
 
 
 def matmul(A, B):
     # Part 1
-    raise NotImplementedError
+    Bt = transpose(B)
+    return [[sum(a*b for a, b in zip(row, col)) for col in Bt] for row in A]
 
 
 def attention(Q, K, V, causal=False):
