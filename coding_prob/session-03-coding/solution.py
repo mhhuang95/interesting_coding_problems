@@ -16,7 +16,8 @@ def transpose(A):
 def matmul(A, B):
     # Part 1
     Bt = transpose(B)
-    return [[sum(a*b for a, b in zip(row, col)) for col in Bt] for row in A]
+    return [[sum(a * b for a, b in zip(row, col)) for col in Bt] for row in A]
+
 
 def softmax(row):
     shift = max(row)
@@ -36,15 +37,18 @@ def attention(Q, K, V, causal=False):
     weights = [softmax(row) for row in score]
     return matmul(weights, V)
 
+
 def cols(M, lo, hi):
     return [row[lo:hi] for row in M]
 
 def multi_head_attention(Q, K, V, num_heads, causal=False):
     # Part 4
+    if len(K[0]) % num_heads != 0:
+        raise ValueError(f"num_heads {num_heads} must divide  the dimension {len(K[0])}!")
     d_h = len(K[0]) // num_heads
     mh_attn = []
     for i in range(num_heads):
-        mh_attn.append(attention(cols(Q, i*d_h, (i+1)*d_h),cols(K, i*d_h, (i+1)*d_h), cols(V, i*d_h, (i+1)*d_h), causal))
+        mh_attn.append(attention(cols(Q, i*d_h, (i+1)*d_h), cols(K, i*d_h, (i+1)*d_h), cols(V, i*d_h, (i+1)*d_h), causal))
     return [list(itertools.chain(*rows)) for rows in zip(*mh_attn)]
 
 
