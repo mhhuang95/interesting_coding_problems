@@ -5,6 +5,7 @@ Matrices are lists of lists of floats, row-major.
 """
 
 import math
+import itertools
 
 
 def transpose(A):
@@ -35,10 +36,16 @@ def attention(Q, K, V, causal=False):
     weights = [softmax(row) for row in score]
     return matmul(weights, V)
 
+def cols(M, lo, hi):
+    return [row[lo:hi] for row in M]
 
 def multi_head_attention(Q, K, V, num_heads, causal=False):
     # Part 4
-    raise NotImplementedError
+    d_h = len(K[0]) // num_heads
+    mh_attn = []
+    for i in range(num_heads):
+        mh_attn.append(attention(cols(Q, i*d_h, (i+1)*d_h),cols(K, i*d_h, (i+1)*d_h), cols(V, i*d_h, (i+1)*d_h), causal))
+    return [list(itertools.chain(*rows)) for rows in zip(*mh_attn)]
 
 
 if __name__ == "__main__":
