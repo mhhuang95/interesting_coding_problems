@@ -22,11 +22,12 @@ def matmul(A, B):
 # --- Part 1 ---
 
 def linear(X, W, b):
-    raise NotImplementedError
+    product = matmul(X, W)
+    return [[x + b_i for x, b_i in zip(row, b)] for row in product]
 
 
 def relu(X):
-    raise NotImplementedError
+    return [[max(0.0, x) for x in row] for row in X]
 
 
 # --- Part 2 ---
