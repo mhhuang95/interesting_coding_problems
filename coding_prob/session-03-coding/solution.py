@@ -17,10 +17,19 @@ def matmul(A, B):
     Bt = transpose(B)
     return [[sum(a*b for a, b in zip(row, col)) for col in Bt] for row in A]
 
+def softmax(row):
+    shift = max(row)
+    exps = [math.exp(x - shift) for x in row]
+    total = sum(exps)
+    return [e / total for e in exps]
 
 def attention(Q, K, V, causal=False):
     # Part 2 (causal=True is Part 3)
-    raise NotImplementedError
+    d = len(K[0])
+    score = matmul(Q, transpose(K))
+    score = [[x / math.sqrt(d) for x in row] for row in score]
+    weights = [softmax(row) for row in score]
+    return matmul(weights, V)
 
 
 def multi_head_attention(Q, K, V, num_heads, causal=False):
