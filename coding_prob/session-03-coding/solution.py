@@ -28,6 +28,10 @@ def attention(Q, K, V, causal=False):
     d = len(K[0])
     score = matmul(Q, transpose(K))
     score = [[x / math.sqrt(d) for x in row] for row in score]
+    if causal:
+        for i, row in enumerate(score):
+            for j in range(i + 1, len(row)):
+                row[j] = float("-inf")
     weights = [softmax(row) for row in score]
     return matmul(weights, V)
 
