@@ -1,0 +1,64 @@
+"""Session 4 — Backprop from scratch. Write your solution here.
+
+Run `python3 tests.py` to check your progress part by part.
+Matrices are lists of lists of floats, row-major.
+"""
+
+import math
+import random
+
+
+# --- Session 3 tools, yours to reuse ---
+
+def transpose(A):
+    return [list(col) for col in zip(*A)]
+
+
+def matmul(A, B):
+    Bt = transpose(B)
+    return [[sum(a * b for a, b in zip(row, col)) for col in Bt] for row in A]
+
+
+# --- Part 1 ---
+
+def linear(X, W, b):
+    raise NotImplementedError
+
+
+def relu(X):
+    raise NotImplementedError
+
+
+# --- Part 2 ---
+
+def cross_entropy(logits, labels):
+    raise NotImplementedError
+
+
+# --- Part 3 ---
+
+def cross_entropy_grad(logits, labels):
+    raise NotImplementedError
+
+
+def linear_backward(X, W, dY):
+    raise NotImplementedError
+
+
+def relu_backward(X, dY):
+    raise NotImplementedError
+
+
+# --- Part 4 ---
+
+def train_xor(hidden=8, lr=0.5, steps=2000, seed=0):
+    raise NotImplementedError
+
+
+def predict(params, X):
+    raise NotImplementedError
+
+
+if __name__ == "__main__":
+    # Scratch area — experiment freely here.
+    print(linear([[1.0, 2.0]], [[1.0], [1.0]], [0.5]))
