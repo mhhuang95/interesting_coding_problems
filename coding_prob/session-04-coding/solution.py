@@ -32,8 +32,14 @@ def relu(X):
 
 # --- Part 2 ---
 
+def row_loss(row, label):
+    m = max(row)
+    total = sum(math.exp(x - m) for x in row)
+    return -(row[label] - m - math.log(total))
+
 def cross_entropy(logits, labels):
-    raise NotImplementedError
+    losses = [row_loss(row, label) for row, label in zip(logits, labels)]
+    return sum(losses) / len(losses)
 
 
 # --- Part 3 ---
