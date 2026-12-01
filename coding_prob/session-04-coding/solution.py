@@ -63,8 +63,7 @@ def linear_backward(X, W, dY):
 
 
 def relu_backward(X, dY):
-    raise NotImplementedError
-
+    return [[dy if x > 0 else 0.0 for x, dy in zip(xrow, dyrow)] for xrow, dyrow in zip(X, dY)]
 
 # --- Part 4 ---
 
