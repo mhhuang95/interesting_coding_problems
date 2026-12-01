@@ -67,6 +67,14 @@ def relu_backward(X, dY):
 
 # --- Part 4 ---
 
+def forward(params, X):
+    W1, b1, W2, b2 = params
+    linear_1 = linear(X, W1, b1)
+    relu_1 = relu(linear_1)
+    logits = linear(relu_1, W2, b2)
+    return linear_1, relu_1, logits
+
+
 def train_xor(hidden=8, lr=0.5, steps=2000, seed=0):
     X = [[0,0],[0,1],[1,0],[1,1]]
     labels = [0,1,1,0]
@@ -77,9 +85,8 @@ def train_xor(hidden=8, lr=0.5, steps=2000, seed=0):
     b2 = [0.0] * 2
 
     for step in range(steps):
-        linear_1 = linear(X, W1, b1)
-        relu_1 = relu(linear_1)
-        logits = linear(relu_1, W2, b2)
+        params = (W1, b1, W2, b2)
+        linear_1, relu_1, logits = forward(params, X)
         loss = cross_entropy(logits, labels)
 
         dY = cross_entropy_grad(logits, labels)
@@ -96,7 +103,8 @@ def train_xor(hidden=8, lr=0.5, steps=2000, seed=0):
 
 
 def predict(params, X):
-    raise NotImplementedError
+    _, _, logits = forward(params, X)
+    return [row.index(max(row)) for row in logits]
 
 
 if __name__ == "__main__":
