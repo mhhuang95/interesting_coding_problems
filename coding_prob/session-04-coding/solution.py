@@ -68,7 +68,31 @@ def relu_backward(X, dY):
 # --- Part 4 ---
 
 def train_xor(hidden=8, lr=0.5, steps=2000, seed=0):
-    raise NotImplementedError
+    X = [[0,0],[0,1],[1,0],[1,1]]
+    labels = [0,1,1,0]
+    rng = random.Random(seed)
+    W1 = [[rng.uniform(-0.5, 0.5) for _ in range(hidden)] for _ in range(2)]
+    b1 = [0.0] * hidden
+    W2 = [[rng.uniform(-0.5, 0.5) for _ in range(2)] for _ in range(hidden)]
+    b2 = [0.0] * 2
+
+    for step in range(steps):
+        linear_1 = linear(X, W1, b1)
+        relu_1 = relu(linear_1)
+        logits = linear(relu_1, W2, b2)
+        loss = cross_entropy(logits, labels)
+
+        dY = cross_entropy_grad(logits, labels)
+        dY, dW2, db2 = linear_backward(relu_1, W2, dY)
+        dY = relu_backward(linear_1, dY)
+        dY, dW1, db1 = linear_backward(X, W1, dY)
+
+        W1 = [[x - lr * dx for x, dx in zip(row, dwrow)] for row, dwrow in zip(W1, dW1)]
+        b1 = [b - lr * db for b, db in zip(b1, db1)]
+        W2 = [[x - lr * dx for x, dx in zip(row, dwrow)] for row, dwrow in zip(W2, dW2)]
+        b2 = [b - lr * db for b, db in zip(b2, db2)]
+
+    return W1, b1, W2, b2
 
 
 def predict(params, X):
