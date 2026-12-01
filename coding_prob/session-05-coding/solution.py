@@ -41,7 +41,14 @@ def attention(Q, K, V, causal=False):
 # --- Part 1 ---
 
 def greedy_decode(logits_fn, prompt, max_new_tokens, eos):
-    raise NotImplementedError
+    generated = []
+    for i in range(max_new_tokens):
+        logits = logits_fn(prompt + generated)
+        new_token = logits.index(max(logits))
+        generated.append(new_token)
+        if new_token == eos:
+            break
+    return prompt + generated
 
 
 # --- Part 2 ---
