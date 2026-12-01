@@ -56,7 +56,10 @@ def cross_entropy_grad(logits, labels):
 
 
 def linear_backward(X, W, dY):
-    raise NotImplementedError
+    dX = matmul(dY, transpose(W))
+    dW = matmul(transpose(X), dY)
+    db = [sum(row) for row in transpose(dY)]
+    return dX, dW, db
 
 
 def relu_backward(X, dY):
