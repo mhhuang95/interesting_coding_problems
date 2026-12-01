@@ -1,0 +1,68 @@
+"""Session 5 — Decoding & generation. Write your solution here.
+
+Run `python3 tests.py` to check your progress part by part.
+A model is `logits_fn(tokens) -> list[float]`: next-token logits for the sequence.
+"""
+
+import math
+import random
+
+
+# --- Session 3 tools, yours to reuse ---
+
+def transpose(A):
+    return [list(col) for col in zip(*A)]
+
+
+def matmul(A, B):
+    Bt = transpose(B)
+    return [[sum(a * b for a, b in zip(row, col)) for col in Bt] for row in A]
+
+
+def softmax(row):
+    shift = max(row)
+    exps = [math.exp(x - shift) for x in row]
+    total = sum(exps)
+    return [e / total for e in exps]
+
+
+def attention(Q, K, V, causal=False):
+    d = len(K[0])
+    score = matmul(Q, transpose(K))
+    score = [[x / math.sqrt(d) for x in row] for row in score]
+    if causal:
+        for i, row in enumerate(score):
+            for j in range(i + 1, len(row)):
+                row[j] = float("-inf")
+    weights = [softmax(row) for row in score]
+    return matmul(weights, V)
+
+
+# --- Part 1 ---
+
+def greedy_decode(logits_fn, prompt, max_new_tokens, eos):
+    raise NotImplementedError
+
+
+# --- Part 2 ---
+
+def sequence_logprob(logits_fn, tokens, prompt_len):
+    raise NotImplementedError
+
+
+# --- Part 3 ---
+
+def beam_search(logits_fn, prompt, max_new_tokens, beam_width, eos):
+    raise NotImplementedError
+
+
+# --- Part 4 ---
+
+def attention_step(q, k, v, K_cache, V_cache):
+    raise NotImplementedError
+
+
+if __name__ == "__main__":
+    # Scratch area — experiment freely here.
+    fn = lambda tokens: [0.0, 1.0, 0.5, -1.0]
+    print(fn([0]))
