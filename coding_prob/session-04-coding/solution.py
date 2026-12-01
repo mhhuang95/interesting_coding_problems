@@ -43,9 +43,16 @@ def cross_entropy(logits, labels):
 
 
 # --- Part 3 ---
+def row_grad(row, label):
+    m = max(row)
+    total = sum(math.exp(x - m) for x in row)
+    softmax = [math.exp(x - m) / total for x in row]
+    softmax[label] = softmax[label] - 1
+    return softmax
 
 def cross_entropy_grad(logits, labels):
-    raise NotImplementedError
+    grad = [row_grad(row, label) for row, label in zip(logits, labels)]
+    return [[g / len(logits) for g in row] for row in grad]
 
 
 def linear_backward(X, W, dY):
