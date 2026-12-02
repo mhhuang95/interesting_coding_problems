@@ -54,7 +54,13 @@ def greedy_decode(logits_fn, prompt, max_new_tokens, eos):
 # --- Part 2 ---
 
 def sequence_logprob(logits_fn, tokens, prompt_len):
-    raise NotImplementedError
+    log_prob_sum = 0.0
+    for t in range(prompt_len, len(tokens)):
+        logits = logits_fn(tokens[:t])
+        m = max(logits)
+        total = sum([math.exp(x - m) for x in logits])
+        log_prob_sum += logits[tokens[t]] - m - math.log(total)
+    return log_prob_sum
 
 
 # --- Part 3 ---
