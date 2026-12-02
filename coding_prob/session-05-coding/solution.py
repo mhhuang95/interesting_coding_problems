@@ -41,25 +41,27 @@ def attention(Q, K, V, causal=False):
 # --- Part 1 ---
 
 def greedy_decode(logits_fn, prompt, max_new_tokens, eos):
-    generated = []
+    seq = list(prompt)
     for i in range(max_new_tokens):
-        logits = logits_fn(prompt + generated)
+        logits = logits_fn(seq)
         new_token = logits.index(max(logits))
-        generated.append(new_token)
+        seq.append(new_token)
         if new_token == eos:
             break
-    return prompt + generated
+    return seq
 
 
 # --- Part 2 ---
+def log_softmax_at(row, i):
+    m = max(row)
+    total = sum(math.exp(x - m) for x in row)
+    return row[i] - m - math.log(total)
 
 def sequence_logprob(logits_fn, tokens, prompt_len):
     log_prob_sum = 0.0
     for t in range(prompt_len, len(tokens)):
         logits = logits_fn(tokens[:t])
-        m = max(logits)
-        total = sum([math.exp(x - m) for x in logits])
-        log_prob_sum += logits[tokens[t]] - m - math.log(total)
+        log_prob_sum += log_softmax_at(logits, tokens[t])
     return log_prob_sum
 
 
