@@ -68,7 +68,24 @@ def sequence_logprob(logits_fn, tokens, prompt_len):
 # --- Part 3 ---
 
 def beam_search(logits_fn, prompt, max_new_tokens, beam_width, eos):
-    raise NotImplementedError
+    beams = [(0.0, list(prompt), False)]
+
+    for i in range(max_new_tokens):
+        candidates = []    
+        for score, seq, finished in beams:
+            if finished:
+                candidates.append((score, seq, finished))
+                continue
+            logits = logits_fn(seq)
+            for token in range(len(logits)):
+                candidates.append((score + log_softmax_at(logits, token), seq + [token], token == eos))
+        sorted_candi = sorted(candidates, key=lambda x:x[0], reverse=True)
+        beams = sorted_candi[:beam_width]
+        if all(finished for _, _, finished in beams):
+            break
+
+    sorted_beams = sorted(beams, key=lambda x:x[0], reverse=True)
+    return sorted_beams[0][1]
 
 
 # --- Part 4 ---
