@@ -72,7 +72,24 @@ def lr_schedule(step, total_steps, warmup_steps, peak_lr):
 # --- Part 4 ---
 
 def minimize(grad_fn, x0, method, steps, lr):
-    raise NotImplementedError
+    x = list(x0)
+    if method == "momentum":
+        velocity = [0.0] * len(x0)
+    if method == "adam":
+        m = [0.0] * len(x0)
+        v = [0.0] * len(x0)
+    for step in range(1, steps + 1):
+        grads = grad_fn(x)
+        if method == "sgd":
+            x = [x_elem - lr * g for x_elem, g in zip(x, grads)]
+        if method == "momentum":
+            x, velocity = sgd_momentum_step(x, grads, velocity, lr, 0.9)
+        if method == "adam":
+            x, m, v = adam_step(x, grads, m, v, step, lr)
+    return x
+
+
+
 
 
 if __name__ == "__main__":
