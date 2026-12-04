@@ -53,7 +53,12 @@ def adam_step(params, grads, m, v, t, lr, beta1=0.9, beta2=0.999, eps=1e-8):
 # --- Part 3 ---
 
 def clip_by_global_norm(grads, max_norm):
-    raise NotImplementedError
+    grad_norm = math.sqrt(sum(g**2 for g in grads))
+    if grad_norm > max_norm:
+        clipped_grads = [g / grad_norm * max_norm for g in grads]
+    else:
+        clipped_grads = list(grads)
+    return clipped_grads, grad_norm
 
 
 def lr_schedule(step, total_steps, warmup_steps, peak_lr):
