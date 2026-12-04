@@ -91,7 +91,14 @@ def beam_search(logits_fn, prompt, max_new_tokens, beam_width, eos):
 # --- Part 4 ---
 
 def attention_step(q, k, v, K_cache, V_cache):
-    raise NotImplementedError
+    K_cache.append(list(k))
+    V_cache.append(list(v))
+    d = len(q)
+
+    qk = matmul([q], transpose(K_cache))
+    qk_div_sqrtd = [[x / math.sqrt(d) for x in row] for row in qk]
+    attn_score = [softmax(row) for row in qk_div_sqrtd]
+    return matmul(attn_score, V_cache)[0]
 
 
 if __name__ == "__main__":
