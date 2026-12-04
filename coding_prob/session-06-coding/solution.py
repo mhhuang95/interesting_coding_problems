@@ -34,7 +34,9 @@ def rosenbrock_grad(x):
 # --- Part 1 ---
 
 def sgd_momentum_step(params, grads, velocity, lr, beta):
-    raise NotImplementedError
+    new_velocity = [beta * v + g for v, g in zip(velocity,grads)]
+    new_params = [p - lr * m for p, m in zip(params, new_velocity)]
+    return new_params, new_velocity
 
 
 # --- Part 2 ---
