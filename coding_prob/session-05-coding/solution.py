@@ -42,7 +42,7 @@ def attention(Q, K, V, causal=False):
 
 def greedy_decode(logits_fn, prompt, max_new_tokens, eos):
     seq = list(prompt)
-    for i in range(max_new_tokens):
+    for _ in range(max_new_tokens):
         logits = logits_fn(seq)
         new_token = logits.index(max(logits))
         seq.append(new_token)
@@ -70,8 +70,8 @@ def sequence_logprob(logits_fn, tokens, prompt_len):
 def beam_search(logits_fn, prompt, max_new_tokens, beam_width, eos):
     beams = [(0.0, list(prompt), False)]
 
-    for i in range(max_new_tokens):
-        candidates = []    
+    for _ in range(max_new_tokens):
+        candidates = []
         for score, seq, finished in beams:
             if finished:
                 candidates.append((score, seq, finished))
@@ -79,13 +79,12 @@ def beam_search(logits_fn, prompt, max_new_tokens, beam_width, eos):
             logits = logits_fn(seq)
             for token in range(len(logits)):
                 candidates.append((score + log_softmax_at(logits, token), seq + [token], token == eos))
-        sorted_candi = sorted(candidates, key=lambda x:x[0], reverse=True)
-        beams = sorted_candi[:beam_width]
+        candidates.sort(key=lambda x:x[0], reverse=True)
+        beams = candidates[:beam_width]
         if all(finished for _, _, finished in beams):
             break
 
-    sorted_beams = sorted(beams, key=lambda x:x[0], reverse=True)
-    return sorted_beams[0][1]
+    return beams[0][1]
 
 
 # --- Part 4 ---
