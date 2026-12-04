@@ -1,0 +1,37 @@
+"""Session 7 — Batching & data pipelines. Write your solution here.
+
+Run `python3 tests.py` to check your progress part by part.
+A sequence is a list[int] of token ids; a batch is a list of sequences.
+"""
+
+import math
+import random
+
+
+# --- Part 1 ---
+
+def pad_batch(seqs, pad_id):
+    raise NotImplementedError
+
+
+# --- Part 2 ---
+
+def make_batches(seqs, batch_size, shuffle=False, seed=0):
+    raise NotImplementedError
+
+
+# --- Part 3 ---
+
+def bucket_batches(seqs, batch_size):
+    raise NotImplementedError
+
+
+# --- Part 4 ---
+
+def pack_sequences(seqs, max_len, pad_id, sep_id):
+    raise NotImplementedError
+
+
+if __name__ == "__main__":
+    # Scratch area — experiment freely here.
+    print([[1, 2, 3], [4], [5, 6]])
