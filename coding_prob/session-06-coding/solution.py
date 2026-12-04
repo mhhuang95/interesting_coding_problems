@@ -42,7 +42,12 @@ def sgd_momentum_step(params, grads, velocity, lr, beta):
 # --- Part 2 ---
 
 def adam_step(params, grads, m, v, t, lr, beta1=0.9, beta2=0.999, eps=1e-8):
-    raise NotImplementedError
+    new_m = [beta1 * m_elem + (1-beta1) * g for m_elem, g in zip(m, grads)]
+    new_v = [beta2 * v_elem + (1-beta2) * g**2 for v_elem, g in zip(v, grads)]
+    m_hat = [m_elem / (1 - beta1**t) for m_elem in new_m]
+    v_hat = [v_elem / (1 - beta2**t) for v_elem in new_v]
+    new_params = [p - lr * m_elem / (math.sqrt(v_elem) + eps) for p, m_elem, v_elem in zip(params, m_hat, v_hat)]
+    return new_params, new_m, new_v
 
 
 # --- Part 3 ---
