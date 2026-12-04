@@ -82,10 +82,12 @@ def minimize(grad_fn, x0, method, steps, lr):
         grads = grad_fn(x)
         if method == "sgd":
             x = [x_elem - lr * g for x_elem, g in zip(x, grads)]
-        if method == "momentum":
+        elif method == "momentum":
             x, velocity = sgd_momentum_step(x, grads, velocity, lr, 0.9)
-        if method == "adam":
+        elif method == "adam":
             x, m, v = adam_step(x, grads, m, v, step, lr)
+        else:
+            raise ValueError(f"method {method} is not implemented!")
     return x
 
 
