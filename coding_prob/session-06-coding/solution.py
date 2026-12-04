@@ -62,7 +62,11 @@ def clip_by_global_norm(grads, max_norm):
 
 
 def lr_schedule(step, total_steps, warmup_steps, peak_lr):
-    raise NotImplementedError
+    if step < warmup_steps:
+        return peak_lr * (step / warmup_steps)
+    else:
+        progress = (step - warmup_steps) / (total_steps - warmup_steps)
+        return peak_lr * 0.5 * (1 + math.cos(math.pi * progress))
 
 
 # --- Part 4 ---
