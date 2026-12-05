@@ -11,8 +11,10 @@ import random
 # --- Part 1 ---
 
 def pad_batch(seqs, pad_id):
-    raise NotImplementedError
-
+    width = max(len(seq) for seq in seqs)
+    padded = [seq + [pad_id] * (width - len(seq)) for seq in seqs]
+    mask = [[1] * len(seq) + [0] * (width - len(seq)) for seq in seqs]
+    return padded, mask
 
 # --- Part 2 ---
 
