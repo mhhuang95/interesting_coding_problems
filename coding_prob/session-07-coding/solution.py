@@ -19,7 +19,12 @@ def pad_batch(seqs, pad_id):
 # --- Part 2 ---
 
 def make_batches(seqs, batch_size, shuffle=False, seed=0):
-    raise NotImplementedError
+    order = list(seqs)
+    if shuffle:
+        rng = random.Random(seed)
+        rng.shuffle(order)
+    batches = [order[i:i + batch_size] for i in range(0, len(order), batch_size)]
+    return batches
 
 
 # --- Part 3 ---
