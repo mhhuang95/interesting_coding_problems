@@ -30,7 +30,9 @@ def make_batches(seqs, batch_size, shuffle=False, seed=0):
 # --- Part 3 ---
 
 def bucket_batches(seqs, batch_size):
-    raise NotImplementedError
+    sorted_seqs = sorted(seqs, key=len, reverse=True)
+    batches = make_batches(sorted_seqs, batch_size)
+    return batches
 
 
 # --- Part 4 ---
