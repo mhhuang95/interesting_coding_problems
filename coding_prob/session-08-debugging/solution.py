@@ -11,7 +11,7 @@ import math
 
 
 def transpose(M):
-    return [[M[i][j] for i in range(len(M))] for j in range(len(M))]
+    return [[M[i][j] for i in range(len(M))] for j in range(len(M[0]))]
 
 
 def matmul(A, B):
