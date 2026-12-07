@@ -30,13 +30,13 @@ def softmax(row):
 def attention(Q, K, V, causal=False):
     d = len(Q[0])
     scores = matmul(Q, transpose(K))
-    scores = [[s * math.sqrt(d) for s in row] for row in scores]
+    scores = [[s / math.sqrt(d) for s in row] for row in scores]
     if causal:
-        scores = [[scores[i][j] if j <= i else 0.0
+        scores = [[scores[i][j] if j <= i else float("-inf")
                    for j in range(len(scores[i]))]
                   for i in range(len(scores))]
     weights = [softmax(row) for row in scores]
-    return matmul(weights, K)
+    return matmul(weights, V)
 
 
 if __name__ == "__main__":
