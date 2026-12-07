@@ -15,13 +15,14 @@ def transpose(M):
 
 
 def matmul(A, B):
-    return [[sum(A[i][k] * B[k][j] for k in range(len(A)))
+    return [[sum(A[i][k] * B[k][j] for k in range(len(A[0])))
              for j in range(len(B[0]))]
             for i in range(len(A))]
 
 
 def softmax(row):
-    exps = [math.exp(x) for x in row]
+    m = max(row)
+    exps = [math.exp(x - m) for x in row]
     total = sum(exps)
     return [e / total for e in exps]
 
