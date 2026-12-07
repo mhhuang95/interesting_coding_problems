@@ -9,7 +9,11 @@ import math
 # --- Part 1 ---
 
 def confusion_counts(preds, labels):
-    raise NotImplementedError
+    tp = sum(1 for p, y in zip(preds, labels) if p == 1 and y == 1)
+    fp = sum(1 for p, y in zip(preds, labels) if p == 1 and y == 0)
+    fn = sum(1 for p, y in zip(preds, labels) if p == 0 and y == 1)
+    tn = sum(1 for p, y in zip(preds, labels) if p == 0 and y == 0)
+    return tp, fp, fn, tn
 
 
 def precision_recall_f1(preds, labels):
