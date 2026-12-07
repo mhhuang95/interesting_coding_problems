@@ -38,7 +38,19 @@ def bucket_batches(seqs, batch_size):
 # --- Part 4 ---
 
 def pack_sequences(seqs, max_len, pad_id, sep_id):
-    raise NotImplementedError
+    batches = []
+    row = []
+    def padded(r):
+        return r + [pad_id] * (max_len - len(r))
+    for seq in seqs:
+        seq = seq[:max_len - 1]
+        if len(row) + len(seq) + 1 > max_len:
+            batches.append(padded(row))
+            row = []
+        row += seq + [sep_id]
+    if row:
+        batches.append(padded(row))
+    return batches
 
 
 if __name__ == "__main__":
