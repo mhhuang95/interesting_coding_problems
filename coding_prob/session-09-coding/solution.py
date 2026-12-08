@@ -23,9 +23,17 @@ def precision_recall_f1(preds, labels):
 
 
 # --- Part 2 ---
+def row_loss(logit, target):
+    m = max(logit)
+    total = sum(math.exp(x - m) for x in logit)
+    log_softmax = logit[target] - m - math.log(total)
+    return -log_softmax
 
 def perplexity(logits, targets, mask=None):
-    raise NotImplementedError
+    if mask is None:
+        mask = [1] * len(targets)
+    losses = [row_loss(row, t) for row, t, m in zip(logits, targets, mask) if m]
+    return math.exp(sum(losses) / len(losses))
 
 
 # --- Part 3 ---
