@@ -5,6 +5,7 @@ Run `python3 tests.py` to check your progress part by part.
 
 import math
 from collections import Counter
+from collections import defaultdict
 
 
 # --- Part 1 ---
@@ -39,7 +40,13 @@ def perplexity(logits, targets, mask=None):
 # --- Part 3 ---
 
 def ece(confidences, correct, num_bins=10):
-    raise NotImplementedError
+    sums = defaultdict(lambda: [0.0, 0])
+    for conf, cor in zip(confidences, correct):
+        b =  min(int(conf * num_bins), num_bins - 1)
+        sums[b][0] += conf
+        sums[b][1] += cor
+    gap = sum(abs(cor_sum - conf_sum) for conf_sum, cor_sum in sums.values()) 
+    return gap / len(confidences)
 
 
 # --- Part 4 ---
