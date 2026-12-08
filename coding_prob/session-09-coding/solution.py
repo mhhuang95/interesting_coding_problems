@@ -52,7 +52,10 @@ def ece(confidences, correct, num_bins=10):
 # --- Part 4 ---
 
 def roc_auc(scores, labels):
-    raise NotImplementedError
+    positive_examples = [score for score, label in zip(scores, labels) if label == 1]
+    negative_examples = [score for score, label in zip(scores, labels) if label == 0]
+    total = sum(1.0 if p > n else 0.5 if p == n else 0.0 for p in positive_examples for n in negative_examples)
+    return total / (len(positive_examples) * len(negative_examples))
 
 
 if __name__ == "__main__":
