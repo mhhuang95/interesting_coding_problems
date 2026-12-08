@@ -12,12 +12,9 @@ from ops import sqrt
 
 def poly_eval(coeffs, x):
     """sum of coeffs[i] * x**i."""
-    total = coeffs[0] * 0.0
-    for i, c in enumerate(coeffs):
-        term = c
-        for _ in range(i):
-            term = term * x
-        total = total + term
+    total = coeffs[-1]
+    for c in reversed(coeffs[:-1]):
+        total = total * x + c
     return total
 
 
