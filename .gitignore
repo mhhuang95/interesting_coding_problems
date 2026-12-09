@@ -4,3 +4,6 @@ __pycache__/
 
 # optimizer/ is its own separate git repository
 optimizer/
+
+# minilm/ is its own separate git repository
+minilm/
