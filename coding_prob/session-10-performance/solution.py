@@ -44,15 +44,7 @@ def rank_one_matvec(u, v, x):
 def layernorm(xs, eps=1e-5):
     """(x - mean) / sqrt(var + eps) for every x in xs."""
     n = len(xs)
-    out = []
-    for x in xs:
-        mean = xs[0]
-        for y in xs[1:]:
-            mean = mean + y
-        mean = mean / n
-        var = (xs[0] - mean) * (xs[0] - mean)
-        for y in xs[1:]:
-            var = var + (y - mean) * (y - mean)
-        var = var / n
-        out.append((x - mean) / sqrt(var + eps))
-    return out
+    mean = sum(xs) / n
+    var = sum((x - mean)*(x - mean) for x in xs) / n
+    rsqrt = 1.0 / sqrt(var + eps)
+    return [(x - mean) * rsqrt for x in xs]
