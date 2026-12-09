@@ -22,11 +22,10 @@ def poly_eval(coeffs, x):
 
 def window_means(xs, k):
     """mean of every length-k window of xs."""
-    out = []
-    for i in range(len(xs) - k + 1):
-        s = xs[i]
-        for j in range(i + 1, i + k):
-            s = s + xs[j]
+    s = sum(xs[:k])
+    out = [s / k]
+    for i in range(len(xs) - k):
+        s = s - xs[i] + xs[i + k]
         out.append(s / k)
     return out
 
