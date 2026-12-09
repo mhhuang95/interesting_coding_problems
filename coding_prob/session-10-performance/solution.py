@@ -35,14 +35,8 @@ def window_means(xs, k):
 def rank_one_matvec(u, v, x):
     """(u v^T) x for length-n vectors u, v, x."""
     n = len(u)
-    M = [[u[i] * v[j] for j in range(n)] for i in range(n)]
-    out = []
-    for row in M:
-        s = row[0] * x[0]
-        for j in range(1, n):
-            s = s + row[j] * x[j]
-        out.append(s)
-    return out
+    vTx = sum(v[i] * x[i] for i in range(n))
+    return [s * vTx for s in u]
 
 
 # --- Part 4 ---
